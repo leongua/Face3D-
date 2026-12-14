@@ -1,0 +1,26 @@
+<Project>
+  <!-- Impostazioni del plugin (la cartella Prove ha le sue) -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionStrict>On</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <OptionCompare>Binary</OptionCompare>
+    <MyType>Empty</MyType>
+    <Deterministic>true</Deterministic>
+    <!-- la DLL esce in bin\Release (o bin\Debug), senza la sottocartella net472 -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Product>Face3D</Product>
+    <Version>1.0.0</Version>
+    <NeutralLanguage>it-IT</NeutralLanguage>
+    <DisableImplicitNamespaceImports>true</DisableImplicitNamespaceImports>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Linq" />
+  </ItemGroup>
+</Project>

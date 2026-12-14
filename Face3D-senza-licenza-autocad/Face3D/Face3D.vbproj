@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Face3D: plugin per AutoCAD (porting del LISP FACE3D - volto wireframe 3D nel disegno).
+    Compila con:  dotnet build -c Release   ->   bin\Release\Face3D.dll  (da caricare con NETLOAD)
+    AutoCAD in un'altra cartella:  dotnet build -c Release -p:AcadDir="D:\AutoCAD 2026"
+  -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>Face3D</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget>
+    <!-- vuoto (qui, dopo i valori dell'SDK): i tipi stanno nello spazio dei nomi scritto nei file, Face3D -->
+    <RootNamespace></RootNamespace>
+    <AcadDir Condition="'$(AcadDir)' == ''">C:\Program Files\Autodesk\AutoCAD 2026</AcadDir>
+    <!-- la cartella Prove ha i suoi progetti: non si compila qui -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Prove\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- API di AutoCAD: servono per compilare, non si copiano accanto alla DLL -->
+    <Reference Include="AcDbMgd">
+      <HintPath>$(AcadDir)\acdbmgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AcMgd">
+      <HintPath>$(AcadDir)\acmgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AcCoreMgd">
+      <HintPath>$(AcadDir)\accoremgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ControllaAcad" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(AcadDir)\acdbmgd.dll')"
+           Text="Non trovo acdbmgd.dll in '$(AcadDir)'. Indica la cartella di AutoCAD: dotnet build -c Release -p:AcadDir=&quot;C:\cartella\di\AutoCAD&quot;" />
+  </Target>
+
+</Project>

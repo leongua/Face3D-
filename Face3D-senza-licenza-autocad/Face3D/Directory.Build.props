@@ -1,0 +1,31 @@
+<Project>
+  <!-- Impostazioni del plugin (la cartella Prove ha le sue) -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- AutoCAD usa WPF (WindowsBase): serve anche questo -->
+    <UseWPF>true</UseWPF>
+    <!-- finestre fatte nel codice, non nel progettista: WFO1000 non serve -->
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
+    <LangVersion>latest</LangVersion>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionStrict>On</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <OptionCompare>Binary</OptionCompare>
+    <MyType>Empty</MyType>
+    <Deterministic>true</Deterministic>
+    <!-- la DLL esce in bin\Release (o bin\Debug), senza la sottocartella net10.0-windows -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Product>Face3D</Product>
+    <Version>1.0.0</Version>
+    <NeutralLanguage>it-IT</NeutralLanguage>
+    <DisableImplicitNamespaceImports>true</DisableImplicitNamespaceImports>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Linq" />
+  </ItemGroup>
+</Project>
