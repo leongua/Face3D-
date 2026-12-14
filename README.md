@@ -28,8 +28,8 @@ Per portare il motore su un altro CAD basta scrivere un nuovo `IDisegnatore` e i
 
 ## Cartelle
 
-- `Face3D-senza-licenza/`: per ZWCAD (net472, 64 bit).
-- `Face3D-senza-licenza-autocad/`: per AutoCAD (.NET 10).
+- `ZWCAD2026/`: per **ZWCAD 2026** (net472, 64 bit).
+- `AutoCAD2026/`: per **AutoCAD 2026** (.NET 10).
 
 Dettagli in `Face3D/LEGGIMI.md`.
 
@@ -38,12 +38,12 @@ Dettagli in `Face3D/LEGGIMI.md`.
 Serve il CAD installato (o le sue DLL di riferimento).
 
     # ZWCAD
-    dotnet build Face3D-senza-licenza/Face3D/Face3D.vbproj -c Release
+    dotnet build ZWCAD2026/Face3D/Face3D.vbproj -c Release
     # un'altra cartella di ZWCAD:
     dotnet build ... -p:ZwcadDir="D:\ZWCAD 2026"
 
     # AutoCAD
-    dotnet build Face3D-senza-licenza-autocad/Face3D/Face3D.vbproj -c Release
+    dotnet build AutoCAD2026/Face3D/Face3D.vbproj -c Release
     # un'altra cartella di AutoCAD:
     dotnet build ... -p:AcadDir="C:\Program Files\Autodesk\AutoCAD 2026"
 
